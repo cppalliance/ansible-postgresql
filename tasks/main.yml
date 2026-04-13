@@ -1,0 +1,6 @@
+---
+- name: Include postgresql
+  ansible.builtin.import_tasks: postgresql.yml
+
+- name: Include backups
+  ansible.builtin.import_tasks: backups.yml

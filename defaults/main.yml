@@ -1,0 +1,47 @@
+---
+postgresql_admin_user: postgres
+postgresql_admin_group: postgres
+postgresql_admin_user_homedir: /var/lib/postgresql
+
+postgresql_packages:
+  - acl
+  - apt-transport-https
+  - ca-certificates
+  - cron
+  - curl
+  - gnupg
+  - locales
+  - postgresql-16
+  # - postgresql-contrib
+  - libpq-dev
+  - python3-pip
+  - python3-psycopg2
+postgresql_super_password: superpassword
+postgresql_version: 16
+postgresql_config_dir: "/etc/postgresql/{{ postgresql_version }}"
+postgresql_max_connections: 100
+postgresql_shared_buffers: "500MB"
+
+postgresql_backups_upload_to_bucket: !!str "yes"
+postgresql_backups_bucket: to_set
+postgresql_backups_weekly_bucket: to_set
+# postgresql_backups_s3_cmd: "/usr/local/bin/aws s3"
+postgresql_backups_s3_cmd: "/usr/bin/gcloud storage"
+
+postgresql_database_list:
+  - name: db1
+    username: db1
+    password: mypassword
+    subnet: "0.0.0.0/0"
+
+# in pg_hba.conf, allow other db users to access the databases
+postgresql_additional_permissions: ""
+
+postgresql_backups_dir: "{{ postgresql_admin_user_homedir }}/backups/postgres"
+
+gcloud_user: "{{ postgresql_admin_user }}"
+gcloud_user_home: "{{ postgresql_admin_user_homedir }}"
+gcloud_project: my-project-id
+gcloud_region: us-central1
+gcloud_sa_key_src: files/my-service-account.json
+gcloud_sa_key_dest: "/var/lib/postgresql/.config/gcloud/service-account.json"

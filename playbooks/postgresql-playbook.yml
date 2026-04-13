@@ -1,0 +1,6 @@
+---
+- name: Install Postgresql
+  hosts: newservers:&database
+  become: true
+  roles:
+    - {role: 'cppalliance.postgresql'}

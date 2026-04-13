@@ -1,0 +1,19 @@
+---
+galaxy_info:
+  role_name: postgresql
+  author: cppalliance
+  description: Install Postgresql
+  license: BSD
+  min_ansible_version: "2.4"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - precise
+        - trusty
+        - xenial
+        - bionic
+        - focal
+        - jammy
+  galaxy_tags:
+    - database
+dependencies: []
