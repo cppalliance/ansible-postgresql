@@ -43,5 +43,7 @@ gcloud_user: "{{ postgresql_admin_user }}"
 gcloud_user_home: "{{ postgresql_admin_user_homedir }}"
 gcloud_project: my-project-id
 gcloud_region: us-central1
-gcloud_sa_key_src: files/my-service-account.json
+# Examining this later, this is no _src. Only _json.
+# gcloud_sa_key_src: files/my-service-account.json
+gcloud_sa_key_json: ""
 gcloud_sa_key_dest: "/var/lib/postgresql/.config/gcloud/service-account.json"
