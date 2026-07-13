@@ -2,7 +2,9 @@
 postgresql_admin_user: postgres
 postgresql_admin_group: postgres
 postgresql_admin_user_homedir: /var/lib/postgresql
-
+postgresql_super_password: superpassword
+postgresql_version: 16
+postgresql_config_dir: "/etc/postgresql/{{ postgresql_version }}"
 postgresql_packages:
   - acl
   - apt-transport-https
@@ -11,14 +13,12 @@ postgresql_packages:
   - curl
   - gnupg
   - locales
-  - postgresql-16
+  - postgresql-{{ postgresql_version }}
   # - postgresql-contrib
   - libpq-dev
   - python3-pip
   - python3-psycopg2
-postgresql_super_password: superpassword
-postgresql_version: 16
-postgresql_config_dir: "/etc/postgresql/{{ postgresql_version }}"
+
 postgresql_max_connections: 100
 postgresql_shared_buffers: "500MB"
 
